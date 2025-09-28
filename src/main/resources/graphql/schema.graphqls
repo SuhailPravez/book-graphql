@@ -1,0 +1,36 @@
+type Book {
+    id: ID!
+    title: String!
+    genre: String
+    price: Float
+    stock: Int
+    author: Author
+}
+
+type Author {
+    id: ID!
+    name: String!
+    age: Int
+    books: [Book]
+}
+
+# READ operations
+type Query {
+    getBookById(id: ID!): Book
+    getAllBooks: [Book]
+    getBooksByAuthor(authorId: ID!): [Book]
+    getBooksByGenre(genre: String!): [Book]
+    getAuthorById(id: ID!): Author
+}
+
+# WRITE operations
+type Mutation {
+    addBook(title: String!, genre: String, authorId: ID!, price: Float, stock: Int): Book
+    updateBookStock(id: ID!, stock: Int!): Book
+    updateBookPrice(id: ID!, price: Float!): Book
+    deleteBook(id: ID!): Boolean
+    addAuthor(name: String!, age: Int): Author
+    updateBook(id: ID!, title: String!, genre: String, authorId: ID!, price: Float, stock: Int): Book
+    patchBook(id: ID!, title: String, genre: String, authorId: ID, price: Float, stock: Int): Book
+}
+
